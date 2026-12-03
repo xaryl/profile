@@ -7,21 +7,22 @@
     <title>My Profile</title>
     <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="canvas.css">
-    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Tomorrow:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div id="container" class="background-animation"></div>
+    <div id="container" class="background-animation" aria-hidden="true"></div>
 
     <header>
-        <nav>
-            <a href="index.html" class="nav-brand">Home</a>
+        <nav aria-label="Primary">
+            <a href="index.html" class="nav-brand">
+                <span class="brand-spore" aria-hidden="true"></span>
+                <span>Home</span>
+            </a>
 
-            <ul class="nav-links">
+            <ul id="primary-nav" class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -30,7 +31,7 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
-            <button class="mobile-menu-toggle">
+            <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -40,13 +41,20 @@
 
     <main>
         <section class="me">
-            <div class="canvas"></div>
-            <p>Biotechnology Student at <a href="https://kpi.ua/en">Igor Sikorsky Kyiv Polytechnic Institute</a></p>
-            <p>Formulation Technician at <a href="https://farmak.ua/en/">JSC Farmak</a></p>
+            <h1 class="sr-only">Biotechnology &amp; Bioinformatics Portfolio</h1>
+            <div class="petri-stage">
+                <div class="petri-ring petri-ring-outer" aria-hidden="true"></div>
+                <div class="petri-ring petri-ring-inner" aria-hidden="true"></div>
+                <div class="canvas" role="img" aria-label="Morphing KPI and FBT particle emblem"></div>
+            </div>
+            <p class="hero-line">Biotechnology Student at <a href="https://kpi.ua/en">Igor Sikorsky Kyiv Polytechnic Institute</a></p>
+            <p class="hero-line">Formulation Technician at <a href="https://farmak.ua/en/">JSC Farmak</a></p>
         </section>
 
         <section id="about" class="content-section">
-            <h2>About Me</h2>
+            <div class="section-heading">
+                <h2>About Me</h2>
+            </div>
             <div class="card">
                 <p>
                     I am a passionate and dedicated biotechnology student at the
@@ -60,32 +68,48 @@
         </section>
 
         <section id="education" class="content-section">
-            <h2>Education</h2>
+            <div class="section-heading">
+                <h2>Education</h2>
+            </div>
             <div class="card">
-                <h3>Formal Education</h3>
-                <h4>Kyiv Polytechnic Institute</h4>
-                <div class="skill-item">BSc Biotechnology</div>
-                <div class="skill-item">MSc Biotechnology (Currently)</div>
-                <br>
-                <h3>Specialized Coursework & Certifications</h3>
+                <div class="edu-group">
+                    <h3>Formal Education</h3>
+                    <h4>Kyiv Polytechnic Institute</h4>
+                    <div class="skill-item">BSc Biotechnology</div>
+                    <div class="skill-item">MSc Biotechnology (Currently)</div>
+                </div>
 
-                <h4>Johns Hopkins University (via Coursera)</h4>
-                <div class="skill-item">Introduction to Genomic Technologies</div>
-                <div class="skill-item">Python for Genomic Data Science</div>
-                <div class="skill-item">Algorithms for DNA Sequencing</div>
-                <div class="skill-item">Command Line Tools for Genomic Data Science</div>
-                <h4><br></h4>
-                <h4>365 Careers (via Udemy)</h4>
-                <div class="skill-item">Machine Learning 101 with Scikit-learn and StatsModels</div>
-                <h4><br></h4>
-                <h4>GENOMICS UA</h4>
-                <div class="skill-item">RNA-Sequencing: Data Analysis in R</div>
-                <div class="skill-item">Introduction to R and RNA-sequencing</div>
+                <div class="edu-divider" aria-hidden="true"></div>
+
+                <div class="edu-group">
+                    <h3>Specialized Coursework &amp; Certifications</h3>
+
+                    <div class="edu-subgroup">
+                        <h4>Johns Hopkins University (via Coursera)</h4>
+                        <div class="skill-item">Introduction to Genomic Technologies</div>
+                        <div class="skill-item">Python for Genomic Data Science</div>
+                        <div class="skill-item">Algorithms for DNA Sequencing</div>
+                        <div class="skill-item">Command Line Tools for Genomic Data Science</div>
+                    </div>
+
+                    <div class="edu-subgroup">
+                        <h4>365 Careers (via Udemy)</h4>
+                        <div class="skill-item">Machine Learning 101 with Scikit-learn and StatsModels</div>
+                    </div>
+
+                    <div class="edu-subgroup">
+                        <h4>GENOMICS UA</h4>
+                        <div class="skill-item">RNA-Sequencing: Data Analysis in R</div>
+                        <div class="skill-item">Introduction to R and RNA-sequencing</div>
+                    </div>
+                </div>
             </div>
         </section>
 
         <section id="skills" class="content-section">
-            <h2>Skills & Interests</h2>
+            <div class="section-heading">
+                <h2>Skills &amp; Interests</h2>
+            </div>
             <div class="card-container">
                 <div class="card">
                     <h3>Lab Techniques</h3>
@@ -117,14 +141,16 @@
         </section>
 
         <section id="projects" class="content-section">
-            <h2>Projects & Research</h2>
+            <div class="section-heading">
+                <h2>Projects &amp; Research</h2>
+            </div>
             <div class="card-container">
                 <div class="card">
                     <h3>Book</h3>
                     <p>
                         Python for engineering and scientific tasks
                     </p>
-                    <a href="https://ela.kpi.ua/handle/123456789/67188" class="button" target="_blank">View Details</a>
+                    <a href="https://ela.kpi.ua/handle/123456789/67188" class="button" target="_blank" rel="noopener noreferrer">View Details</a>
                 </div>
                 <div class="card">
                     <h3>Bachelor's thesis</h3>
@@ -132,9 +158,9 @@
                         Machine learning for predicting the shape of magnetic nanoparticles in magnetotactic
                         bacteria
                     </p>
-                    <a href="https://ela.kpi.ua/handle/123456789/75678" class="button" target="_blank">View Details</a>
+                    <a href="https://ela.kpi.ua/handle/123456789/75678" class="button" target="_blank" rel="noopener noreferrer">View Details</a>
                 </div>
-                <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+                <div class="card card-widget">
                     <h3>More soon</h3>
                     <div class="fgc-container">
 
@@ -144,7 +170,7 @@
                                 <div class="fgc-track">
                                     <div class="fgc-knob"></div>
                                 </div>
-                                <div class="fgc-paw-container">
+                                <div class="fgc-paw-container" aria-hidden="true">
                                     <svg viewBox="0 0 100 100" class="fgc-paw-svg">
                                         <circle cx="50" cy="55" r="20" />
                                         <circle cx="30" cy="35" r="8" />
@@ -162,7 +188,7 @@
                                 <div class="fgc-track">
                                     <div class="fgc-knob"></div>
                                 </div>
-                                <div class="fgc-paw-container">
+                                <div class="fgc-paw-container" aria-hidden="true">
                                     <svg viewBox="0 0 100 100" class="fgc-paw-svg">
                                         <circle cx="50" cy="55" r="20" />
                                         <circle cx="30" cy="35" r="8" />
@@ -180,7 +206,7 @@
                                 <div class="fgc-track">
                                     <div class="fgc-knob"></div>
                                 </div>
-                                <div class="fgc-paw-container">
+                                <div class="fgc-paw-container" aria-hidden="true">
                                     <svg viewBox="0 0 100 100" class="fgc-paw-svg">
                                         <circle cx="50" cy="55" r="20" />
                                         <circle cx="30" cy="35" r="8" />
@@ -198,7 +224,9 @@
         </section>
 
         <section id="quotes" class="content-section">
-            <h2>Quotes</h2>
+            <div class="section-heading">
+                <h2>Quotes</h2>
+            </div>
             <div class="card-container">
                 <div class="card">
                     <h3>William Jennings Bryan</h3>
@@ -237,13 +265,15 @@
         </section>
 
         <section id="contact" class="content-section">
-            <h2>Get In Touch</h2>
-            <div class="card">
+            <div class="section-heading">
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="card contact-card">
                 <p>I am always open to discussing new research, projects, and collaboration opportunities. Feel free
                     to connect with me.</p>
                 <div class="social-links">
-                    <a href="https://www.linkedin.com/in/kyryl-khakhno/" class="button" target="_blank">LinkedIn</a>
-                    <a href="https://www.github.com/xaryl" class="button" target="_blank">GitHub</a>
+                    <a href="https://www.linkedin.com/in/kyryl-khakhno/" class="button" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.github.com/xaryl" class="button" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
             </div>
         </section>
@@ -253,90 +283,6 @@
         <p>© 2026 xaryl. Built with passion and coffee.</p>
     </footer>
 
-    <script id="vertexShader" type="x-shader/x-vertex">
-    void main() {
-        gl_Position = vec4(position, 1.0);
-    }
-    </script>
-
-    <script id="fragmentShader" type="x-shader/x-fragment">
-    precision mediump float;
-
-    uniform float u_time;
-    uniform vec2 u_resolution;
-
-    float random(vec2 st) {
-        return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
-    }
-
-    void main() {
-        vec2 st = gl_FragCoord.xy / u_resolution.xy;
-        st.x *= u_resolution.x / u_resolution.y;
-
-        vec3 color = vec3(0.01, 0.07, 0.07);
-
-        for(float i = 1.0; i < 4.0; i++) {
-            vec2 layerSt = st * (10.0 * i);
-            layerSt.x += u_time * (0.05 / i);
-            layerSt.y -= u_time * (0.02 / i);
-
-            vec2 id = floor(layerSt);
-            
-            float t = u_time * 0.1 + random(id) * 6.28; 
-            float cycleID = floor(t);
-            float phase = fract(t); 
-            
-            float rnd = random(id + vec2(cycleID, cycleID * 37.0));
-
-            if(rnd > 0.95) {
-                vec2 local = fract(layerSt) - 0.5;
-                
-                vec2 offset = vec2(fract(rnd * 43.0), fract(rnd * 17.0)) - 0.5;
-                offset *= 0.7; 
-                
-                float dist = length(local - offset);
-                
-                float alpha = sin(phase * 3.14159);
-                
-                float star = 0.15 / (dist * 15.0) * alpha;
-                star *= smoothstep(0.5, 0.0, dist); 
-                
-                color += vec3(star);
-            }
-        }
-
-        float shootTimer = u_time * 0.05; 
-        float shootID = floor(shootTimer);
-        float shootT = fract(shootTimer);
-
-        if(shootT < 0.2) {
-            float rnd = random(vec2(shootID, 42.0));
-            float life = shootT / 0.2;
-            
-            vec2 startPos = vec2(mix(-0.2, 2.5, rnd), 1.2); 
-            vec2 endPos = startPos + vec2(-1.5, -1.2);
-            vec2 pos = mix(startPos, endPos, life);
-            
-            float dist = length(st - pos);
-            float head = 0.002 / max(dist, 0.001);
-            
-            vec2 dir = normalize(endPos - startPos);
-            vec2 toPixel = st - pos;
-            float proj = dot(toPixel, dir); 
-            float sideDist = length(toPixel - dir * proj);
-            
-            float tailMask = step(proj, 0.0) * step(-0.6, proj);
-            float fade = smoothstep(-0.6, 0.0, proj);
-            head += (0.002 / max(sideDist, 0.005)) * fade * tailMask;
-            
-            color += vec3(0.8, 0.9, 1.0) * head;
-        }
-
-        gl_FragColor = vec4(color, 1.0);
-    }
-    </script>
-
-    <script src="three.js"></script>
     <script src="script.js"></script>
     <script src="animation.js"></script>
 
